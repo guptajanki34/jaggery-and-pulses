@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jaggery & Pulses - Premium Quality Products</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            background: #8B4513;
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        nav ul li {
+            margin-left: 2rem;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: #DAA520;
+        }
+        .hero {
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f4a261" width="1200" height="600"/><circle fill="%238B4513" cx="200" cy="200" r="80"/><circle fill="%23DAA520" cx="800" cy="250" r="60"/><circle fill="%23663300" cx="1000" cy="400" r="70"/></svg>') center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(139, 69, 19, 0.7);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+        .btn {
+            display: inline-block;
+            background: #DAA520;
+            color: #333;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(218, 165, 32, 0.4);
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(218, 165, 32, 0.6);
+        }
+        section {
+            padding: 80px 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #8B4513;
+        }
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .price-card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid transparent;
+        }
+        .price-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            border-color: #DAA520;
+        }
+        .price-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(218,165,32,0.1), transparent);
+            transition: left 0.5s;
+        }
+        .price-card:hover::before {
+            left: 100%;
+        }
+        .price-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            border-radius: 50%;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .jaggery-icon { background: linear-gradient(45deg, #DAA520, #F4A460); }
+        .pulses-icon { background: linear-gradient(45deg, #228B22, #32CD32); }
+        .price-badge {
+            background: #FF6B35;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin: 1rem auto;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(255,107,53,0.4);
+        }
+        .price-large {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #8B4513;
+            margin: 1rem 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        .features {
+            background: #f8f9fa;
+        }
+        .contact {
+            background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+            color: white;
+        }
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+        .contact-item {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        .contact-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #DAA520;
+        }
+        .phone, .email {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-top: 1rem;
+        }
+        .phone:hover, .email:hover {
+            color: #DAA520;
+        }
+        .order-btn {
+            background: #28a745;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .order-btn:hover {
+            background: #218838;
+            transform: scale(1.05);
+        }
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav ul { display: none; }
+            .price-grid { grid-template-columns: 1fr; }
+            .price-large { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">🍯 Jaggery & Pulses</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#jaggery">Jaggery</a></li>
+                <li><a href="#pulses">Pulses</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Traditional Circular Jaggery & Premium Pulses</h1>
+            <p>Best prices • Fresh stock • Free delivery on orders above ₹500</p>
+            <a href="#contact" class="btn">View Prices & Order Now</a>
+        </div>
+    </section>
+
+    <section id="jaggery" class="container">
+        <h2 class="section-title">🍯 Circular Jaggery Prices</h2>
+        <div class="price-grid">
+            <div class="price-card">
+                <div class="price-icon jaggery-icon">⭕</div>
+                <h3>Circular Jaggery (500g)</h3>
+                <p>Traditional round shape<br>100% Pure Sugarcane<br>Open-pan boiled</p>
+                <div class="price-badge">₹45/piece</div>
+                <div class="price-large">₹45</div>
+                <a href="#contact" class="order-btn">Order Now</a>
+            </div>
+            <div class="price-card">
+                <div class="price-icon jaggery-icon">🍯</div>
+                <h3>Circular Jaggery (1kg)</h3>
+                <p>Large traditional rounds<br>Perfect for households<br>Rich in minerals</p>
+                <div class="price-badge">₹85/kg</div>
+                <div class="price-large">₹85</div>
+                <a href="#contact" class="order-btn">Order Now</a>
+            </div>
+            <div class="price-card">
+                <div class="price-icon jaggery-icon">🥄</div>
+                <h3>Jaggery Powder</h3>
+                <p>Finely ground from circular jaggery<br>Easy to use in sweets & drinks</p>
+                <div class="price-badge">₹95/kg</div>
+                <div class="price-large">₹95</div>
+                <a href="#contact" class="order-btn">Order Now</a>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: rgba(255,255,255,0.8); border-radius: 15px;">
+            <h3 style="color: #8B4513;">🔄 Circular Jaggery Benefits</h3>
+            <p>Authentic traditional shape • Better texture • Longer shelf life • Purest form</p>
+        </div>
+    </section>
+
+    <section id="pulses" class="features container">
+        <h2 class="section-title">🌾 Pulses Prices (All 99% Pure, Stone-Free)</h2>
+        <div class="price-grid">
+            <div class="price-card">
+                <div class="price-icon pulses-icon">🐢</div>
+                <h3>Toor Dal</h3>
+                <p>Pigeon Peas - Premium Quality</p>
+                <div class="price-badge">₹140/kg</div>
+                <div class="price-large">₹140</div>
+                <a href="#contact" class="order-btn">Order Now</a>
+            </div>
+            <div class="price-card">
+                <div class="price-icon pulses-icon">🐆</div>
+                <h3>Chana Dal</h3>
+                <p>Bengal Gram - Golden Yellow</p>
+                <div class="price-badge">₹95/kg</div>
+                <div class="price-large">₹95</div>
+                <a href="#contact" class="order-btn">Order Now</a>
+            </div>
+            <div class="price-card">
+                <div class="price-icon pulses-icon">🐝</div>
+                <h3>Urad Dal Whole</h3>
+                <p>Black Gram - For Dosa/Idli</p>
+                <div class="price-badge">₹160/kg</div>
+                <div class="price-large">₹160</div>
+                <a href="#contact" class="order-btn">Order Now</a>
+            </div>
+            <div class="price-card">
+                <div class="price-icon pulses-icon">🐷</div>
+                <h3>Moong Dal</h3>
+                <p>Yellow Split - Easy Digest</p>
+                <div class="price-badge">₹120/kg</div>
+                <div class="price-large">₹120</div>
+                <a href="#contact" class="order-btn">Order Now</a>
+            </div>
+            <div class="price-card">
+                <div class="price-icon pulses-icon">🐸</div>
+                <h3>Masoor Dal</h3>
+                <p>Red Lentils - Quick Cook</p>
+                <div class="price-badge">₹105/kg</div>
+                <div class="price-large">₹105</div>
+                <a href="#contact" class="order-btn">Order Now</a>
+            </div>
+            <div class="price-card">
+                <div class="price-icon pulses-icon">🐖</div>
+                <h3>Rajma (Kidney Beans)</h3>
+                <p>Premium Quality - Sorted</p>
+                <div class="price-badge">₹155/kg</div>
+                <div class="price-large">₹155</div>
+                <a href="#contact" class="order-btn">Order Now</a>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: rgba(255,255,255,0.8); border-radius: 15px;">
+            <h3 style="color: #8B4513;">💰 Wholesale Prices Available</h3>
+            <p><strong>10kg+ orders:</strong> <span style="color: #28a745; font-size: 1.3rem; font-weight: bold;">10-15% OFF</span></p>
+            <p>Minimum order: 5kg • Free delivery above ₹1000</p>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">📞 Ready to Order?</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>📱 Call / WhatsApp</h3>
+                    <a href="tel:+918795151250" class="phone">8795151250</a>
+                    <p>24/7 Order Support</p>
+                </div>
+                <div class="contact-item">
+                    <h3>✉️ Email</h3>
+                    <a href="mailto:guptajanki34@gmail.com" class="email">guptajanki34@gmail.com</a>
+                    <p>Bulk Orders & Queries</p>
+                </div>
+                <div class="contact-item">
+                    <h3>🚚 Delivery Info</h3>
+                    <p><strong>Free Delivery:</strong> Orders > ₹500<br><strong>Within:</strong> 50km radius</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Jaggery & Pulses. Fresh Circular Jaggery • Pure Pulses • Best Prices. Taxes inclusive.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(139, 69, 19, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = '#8B4513';
+                header.style.backdropFilter = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
